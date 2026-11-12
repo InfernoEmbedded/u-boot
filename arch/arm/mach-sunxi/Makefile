@@ -26,6 +26,13 @@ endif
 obj-$(CONFIG_MACH_SUN9I)	+= clock_sun9i.o gtbus_sun9i.o
 obj-$(CONFIG_SUN50I_GEN_H6)	+= clock_sun50i_h6.o
 obj-$(CONFIG_SUNXI_GEN_NCAT2)	+= clock_sun50i_h6.o
+obj-$(CONFIG_DRAM_SUN60I_A733)	+= dram_sun60i_a733.o
+ifdef CONFIG_XPL_BUILD
+ifdef CONFIG_DRAM_SUN60I_A733_PMU
+CFLAGS_dram_sun60i_a733.o += -I$(obj)
+$(obj)/dram_sun60i_a733.o: $(obj)/dram_sun60i_a733_pmu_fw.h
+endif
+endif
 ifndef CONFIG_ARM64
 obj-y	+= timer.o
 endif
