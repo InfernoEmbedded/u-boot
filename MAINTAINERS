@@ -705,6 +705,12 @@ F:	drivers/pinctrl/sunxi/
 F:	drivers/video/sunxi/
 F:	tools/sunxi*
 
+ARM SUNXI A733 PMU
+M:	Alastair D'Silva <alastair@d-silva.org>
+S:	Maintained
+F:	arch/arm/mach-sunxi/pmu/
+F:	doc/board/allwinner/a733-pmu.rst
+
 ARM TEGRA
 M:	Thierry Reding <treding@nvidia.com>
 M:	Svyatoslav Ryhel <clamor95@gmail.com>
