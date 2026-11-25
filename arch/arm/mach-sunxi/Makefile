@@ -50,4 +50,37 @@ obj-$(CONFIG_DRAM_SUN50I_A133)	+= dram_sun50i_a133.o
 obj-$(CONFIG_DRAM_SUN50I_A133)	+= dram_timings/
 obj-$(CONFIG_MACH_SUN55I_A523)	+= dram_sun55i_a523.o dram_dw_helpers.o
 obj-$(CONFIG_DRAM_SUN55I_A523)	+= dram_timings/
+
+ifdef CONFIG_DRAM_SUN60I_A733_PMU
+PMU_FW_DIR := $(srctree)/arch/arm/mach-sunxi/pmu
+PMU_FW_SRCS := \
+	$(PMU_FW_DIR)/pmu_primitives.c \
+	$(PMU_FW_DIR)/pmu_clock.c \
+	$(PMU_FW_DIR)/pmu_telemetry.c \
+	$(PMU_FW_DIR)/pmu_cbt.c \
+	$(PMU_FW_DIR)/pmu_deskew.c \
+	$(PMU_FW_DIR)/pmu_eye.c \
+	$(PMU_FW_DIR)/pmu_train.c
+PMU_FW_HDRS := \
+	$(PMU_FW_DIR)/sunxi_pmu_abi.h \
+	$(PMU_FW_DIR)/dwc_ddrphy_pmu_regs.h \
+	$(PMU_FW_DIR)/pmu_fw.h \
+	$(PMU_FW_DIR)/pmu.ld
+
+quiet_cmd_pmu_fw = PMUFW   $@
+      cmd_pmu_fw = $(PYTHON3) -B $(PMU_FW_DIR)/build_pmu_fw.py \
+		   $(if $(ARC_CROSS_COMPILE),--cross-compile $(ARC_CROSS_COMPILE)) \
+		   $(if $(PMU_FW),--pmu-fw $(PMU_FW)) \
+		   $(if $(filter 1 y,$(BINMAN_ALLOW_MISSING) $(ALLOW_MISSING)),--allow-missing) \
+		   --src-dir $(PMU_FW_DIR) \
+		   --ld-script $(PMU_FW_DIR)/pmu.ld \
+		   --out $@ $(PMU_FW_SRCS)
+
+$(obj)/dram_sun60i_a733_pmu_fw.h: $(PMU_FW_DIR)/build_pmu_fw.py $(PMU_FW_SRCS) $(PMU_FW_HDRS) $(PMU_FW) FORCE
+	$(call if_changed,pmu_fw)
+
+always-y += dram_sun60i_a733_pmu_fw.h
+targets += dram_sun60i_a733_pmu_fw.h
+clean-files += dram_sun60i_a733_pmu_fw.h
+endif
 endif

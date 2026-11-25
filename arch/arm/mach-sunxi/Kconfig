@@ -755,6 +755,15 @@ config DRAM_MBUS_CLK
 
 endif
 
+config DRAM_SUN60I_A733_PMU
+	bool "Allwinner A733 LPDDR5 ARC PMU firmware"
+	depends on ARCH_SUNXI
+	default y if DRAM_SUN60I_A733
+	help
+	  Build the freestanding ARC EM4 LPDDR5 PHY Management Unit (PMU)
+	  training firmware header (dram_sun60i_a733_pmu_fw.h) during SPL
+	  builds.
+
 config DRAM_ZQ
 	int "sunxi dram zq value"
 	depends on !MACH_SUN50I_H616
